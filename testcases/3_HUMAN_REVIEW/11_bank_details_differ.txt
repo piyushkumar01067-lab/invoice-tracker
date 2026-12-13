@@ -1,0 +1,22 @@
+Smith Ink LLC
+0546 Medina Street Apt. 734, Tuckerfurt
+--------------------------------------------
+INVOICE
+Invoice No: SI-D0920-566
+Invoice Date: 2026-09-20
+PO Number: PO-11811
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 30
+
+
+Item | Qty | Unit Price | Amount
+Solvent Wash 200L Drum | 9 | 160.51 | 1,444.59
+Flexo Ink Cyan 20L Pail | 9 | 146.00 | 1,314.00
+
+Subtotal: 2,758.59
+Tax (8.25%): 227.58
+TOTAL DUE (USD): 2,986.17
+Remit to account: BANK-72955
+
+
+Thank you for your business.

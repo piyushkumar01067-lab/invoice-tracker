@@ -1,0 +1,22 @@
+Allison Resin Corp.
+16719 Edward Valleys Suite 131, Obrienbury
+--------------------------------------------
+INVOICE
+Invoice No: EL-D0817-532
+Invoice Date: 2026-08-17
+PO Number: PO-11777
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+Thermal Labels 100x150mm Roll | 149 | 5.7740 | 860.33
+Shrink Sleeve Labels 500m Roll | 8 | 107.25 | 858.00
+
+Subtotal: 1,718.33
+Tax (8.25%): 141.76
+TOTAL DUE (USD): 1,860.09
+Remit to account: BANK-10273
+
+
+Thank you for your business.

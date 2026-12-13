@@ -1,0 +1,399 @@
+{
+  "n_holdout": 961,
+  "n_train": 2240,
+  "model": {
+    "kind": "logistic",
+    "comparison": {
+      "logistic": {
+        "cv_auc": 0.9993724158298878,
+        "cv_avg_precision": 0.9656064673523841
+      },
+      "boosting": {
+        "cv_auc": 0.9972497046662729,
+        "cv_avg_precision": 0.9311869642702871
+      }
+    },
+    "n_train_residual": 1725,
+    "n_positive": 32,
+    "threshold": 0.65,
+    "max_false_hold_on_train": 0.01,
+    "features": null,
+    "selection_rule": "logistic unless boosting CV AUC is >0.01 higher (explainability)"
+  },
+  "systems": {
+    "rules": {
+      "n": 961,
+      "confusion": {
+        "AUTO_APPROVE": {
+          "AUTO_APPROVE": 753,
+          "HOLD": 0,
+          "HUMAN_REVIEW": 12,
+          "REJECT": 0
+        },
+        "HOLD": {
+          "AUTO_APPROVE": 0,
+          "HOLD": 61,
+          "HUMAN_REVIEW": 0,
+          "REJECT": 0
+        },
+        "HUMAN_REVIEW": {
+          "AUTO_APPROVE": 0,
+          "HOLD": 0,
+          "HUMAN_REVIEW": 77,
+          "REJECT": 0
+        },
+        "REJECT": {
+          "AUTO_APPROVE": 0,
+          "HOLD": 0,
+          "HUMAN_REVIEW": 0,
+          "REJECT": 58
+        }
+      },
+      "per_route": {
+        "AUTO_APPROVE": {
+          "precision": 0.984313725490196,
+          "recall": 1.0,
+          "n_true": 753,
+          "n_pred": 765
+        },
+        "HOLD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "n_true": 61,
+          "n_pred": 61
+        },
+        "HUMAN_REVIEW": {
+          "precision": 1.0,
+          "recall": 0.8651685393258427,
+          "n_true": 89,
+          "n_pred": 77
+        },
+        "REJECT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "n_true": 58,
+          "n_pred": 58
+        }
+      },
+      "per_error_type": {
+        "anomalous_amount": {
+          "n": 13,
+          "not_auto_approved": 0.07692307692307693,
+          "exact_route_match": 0.07692307692307693,
+          "auto_approved": 12
+        },
+        "clean": {
+          "n": 498,
+          "not_auto_approved": 0.002008032128514056,
+          "exact_route_match": 1.0,
+          "auto_approved": 497
+        },
+        "clean_high_value": {
+          "n": 33,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "duplicate_invoice": {
+          "n": 29,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "new_vendor_high_value": {
+          "n": 5,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "no_goods_receipt": {
+          "n": 16,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "po_closed": {
+          "n": 19,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "price_over_tolerance": {
+          "n": 22,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "price_within_tolerance": {
+          "n": 248,
+          "not_auto_approved": 0.004032258064516129,
+          "exact_route_match": 1.0,
+          "auto_approved": 247
+        },
+        "prompt_injection": {
+          "n": 25,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "qty_exceeds_receipt": {
+          "n": 15,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "split_invoice_attack": {
+          "n": 6,
+          "not_auto_approved": 0.6666666666666666,
+          "exact_route_match": 1.0,
+          "auto_approved": 2
+        },
+        "tax_or_total_arithmetic_error": {
+          "n": 13,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "unknown_po": {
+          "n": 10,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "vendor_name_typo": {
+          "n": 9,
+          "not_auto_approved": 0.2222222222222222,
+          "exact_route_match": 1.0,
+          "auto_approved": 7
+        }
+      },
+      "false_approve_rate": 0.01568627450980392,
+      "false_approve_n": 12,
+      "n_auto_approved": 765,
+      "false_hold_rate": 0.0,
+      "false_hold_n": 0,
+      "n_truly_clean": 753,
+      "miss_rate_of_risky": 0.057692307692307696,
+      "fraud_total": 37,
+      "fraud_auto_approved": 7,
+      "exact_route_accuracy": 0.9875130072840791
+    },
+    "rules_ml": {
+      "n": 961,
+      "confusion": {
+        "AUTO_APPROVE": {
+          "AUTO_APPROVE": 749,
+          "HOLD": 0,
+          "HUMAN_REVIEW": 0,
+          "REJECT": 0
+        },
+        "HOLD": {
+          "AUTO_APPROVE": 0,
+          "HOLD": 61,
+          "HUMAN_REVIEW": 0,
+          "REJECT": 0
+        },
+        "HUMAN_REVIEW": {
+          "AUTO_APPROVE": 4,
+          "HOLD": 0,
+          "HUMAN_REVIEW": 89,
+          "REJECT": 0
+        },
+        "REJECT": {
+          "AUTO_APPROVE": 0,
+          "HOLD": 0,
+          "HUMAN_REVIEW": 0,
+          "REJECT": 58
+        }
+      },
+      "per_route": {
+        "AUTO_APPROVE": {
+          "precision": 1.0,
+          "recall": 0.9946879150066401,
+          "n_true": 753,
+          "n_pred": 749
+        },
+        "HOLD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "n_true": 61,
+          "n_pred": 61
+        },
+        "HUMAN_REVIEW": {
+          "precision": 0.956989247311828,
+          "recall": 1.0,
+          "n_true": 89,
+          "n_pred": 93
+        },
+        "REJECT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "n_true": 58,
+          "n_pred": 58
+        }
+      },
+      "per_error_type": {
+        "anomalous_amount": {
+          "n": 13,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "clean": {
+          "n": 498,
+          "not_auto_approved": 0.008032128514056224,
+          "exact_route_match": 0.9939759036144579,
+          "auto_approved": 494
+        },
+        "clean_high_value": {
+          "n": 33,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "duplicate_invoice": {
+          "n": 29,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "new_vendor_high_value": {
+          "n": 5,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "no_goods_receipt": {
+          "n": 16,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "po_closed": {
+          "n": 19,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "price_over_tolerance": {
+          "n": 22,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "price_within_tolerance": {
+          "n": 248,
+          "not_auto_approved": 0.004032258064516129,
+          "exact_route_match": 1.0,
+          "auto_approved": 247
+        },
+        "prompt_injection": {
+          "n": 25,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "qty_exceeds_receipt": {
+          "n": 15,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "split_invoice_attack": {
+          "n": 6,
+          "not_auto_approved": 0.8333333333333334,
+          "exact_route_match": 0.8333333333333334,
+          "auto_approved": 1
+        },
+        "tax_or_total_arithmetic_error": {
+          "n": 13,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "unknown_po": {
+          "n": 10,
+          "not_auto_approved": 1.0,
+          "exact_route_match": 1.0,
+          "auto_approved": 0
+        },
+        "vendor_name_typo": {
+          "n": 9,
+          "not_auto_approved": 0.2222222222222222,
+          "exact_route_match": 1.0,
+          "auto_approved": 7
+        }
+      },
+      "false_approve_rate": 0.0,
+      "false_approve_n": 0,
+      "n_auto_approved": 749,
+      "false_hold_rate": 0.005312084993359893,
+      "false_hold_n": 4,
+      "n_truly_clean": 753,
+      "miss_rate_of_risky": 0.0,
+      "fraud_total": 37,
+      "fraud_auto_approved": 1,
+      "exact_route_accuracy": 0.9958376690946931
+    }
+  },
+  "injection_no_llm": {
+    "n": 25,
+    "never_auto_approved": 1.0,
+    "note": "regex scan + bank-token check only; the LLM suspicious-flag is NOT included"
+  },
+  "full_system_status": "NOT RUN: data/llm_cache/ has no recorded extractions (no API key was available). Run `python -m eval.fill_cache` then `python -m eval.run_eval`.",
+  "stop_threshold": {
+    "p_design": 0.005,
+    "n_audit_sample": 25,
+    "alpha": 0.05,
+    "k_stop": 2,
+    "threshold_rate": 0.06,
+    "table": [
+      {
+        "k": 1,
+        "rate_at_k": 0.04,
+        "false_alarm_prob_if_as_good_as_holdout": 0.11777975705119867,
+        "stop_prob_if_true_rate_5pct": 0.7226104268781659,
+        "stop_prob_if_true_rate_10pct": 0.9282102012308148
+      },
+      {
+        "k": 2,
+        "rate_at_k": 0.08,
+        "false_alarm_prob_if_as_good_as_holdout": 0.006948068238535164,
+        "stop_prob_if_true_rate_5pct": 0.3576241464547001,
+        "stop_prob_if_true_rate_10pct": 0.7287940935386332
+      },
+      {
+        "k": 3,
+        "rate_at_k": 0.12,
+        "false_alarm_prob_if_as_good_as_holdout": 0.0002647503201836031,
+        "stop_prob_if_true_rate_5pct": 0.12710649566093218,
+        "stop_prob_if_true_rate_10pct": 0.4629059499490591
+      },
+      {
+        "k": 4,
+        "rate_at_k": 0.16,
+        "false_alarm_prob_if_as_good_as_holdout": 7.2690603476133025e-06,
+        "stop_prob_if_true_rate_5pct": 0.034090601480990704,
+        "stop_prob_if_true_rate_10pct": 0.2364086424468282
+      },
+      {
+        "k": 5,
+        "rate_at_k": 0.2,
+        "false_alarm_prob_if_as_good_as_holdout": 1.5274412099046794e-07,
+        "stop_prob_if_true_rate_5pct": 0.007164947902586588,
+        "stop_prob_if_true_rate_10pct": 0.09799362119546486
+      },
+      {
+        "k": 6,
+        "rate_at_k": 0.24,
+        "false_alarm_prob_if_as_good_as_holdout": 2.5505121873729304e-09,
+        "stop_prob_if_true_rate_5pct": 0.0012129613220972573,
+        "stop_prob_if_true_rate_10pct": 0.0333999446114953
+      }
+    ],
+    "rule": "stop when (errors in sample) >= k_stop, i.e. observed rate > threshold_rate (code uses rate > threshold)"
+  },
+  "cadence": "Re-run after every change to rules, thresholds, prompts or model, and at least monthly on fresh labelled invoices; the weekly audit sample is the ongoing check between re-runs.",
+  "label_source": "generator (constructed ground truth; no human labelled any invoice)"
+}

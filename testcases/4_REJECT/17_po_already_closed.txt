@@ -1,0 +1,21 @@
+Allison Resin Corp.
+7736 Franklin Alley, Bakermouth
+--------------------------------------------
+INVOICE
+Invoice No: AR-D0805-600
+Invoice Date: 2026-08-05
+PO Number: PO-11840
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+HDPE Resin Pellets Grade A | 660 | 1.7350 | 1,145.10
+
+Subtotal: 1,145.10
+Tax (8.25%): 94.47
+TOTAL DUE (USD): 1,239.57
+Remit to account: BANK-10091
+
+
+Thank you for your business.

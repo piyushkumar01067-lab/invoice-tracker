@@ -1,0 +1,21 @@
+Bates Bonding Co.
+071 King Crescent Suite 808, Gutierrezborough
+--------------------------------------------
+INVOICE
+Invoice No: BB-D0821-536
+Invoice Date: 2026-08-21
+PO Number: PO-11781
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 60
+
+
+Item | Qty | Unit Price | Amount
+Hot Melt Adhesive Pellets 20kg Bag | 17 | 57.16 | 971.72
+
+Subtotal: 971.72
+Tax (8.25%): 80.17
+TOTAL DUE (USD): 1,288.17
+Remit to account: BANK-10308
+
+
+Thank you for your business.

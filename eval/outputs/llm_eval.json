@@ -1,0 +1,9 @@
+{
+  "sample_size": 200,
+  "n_with_recorded_response": 0,
+  "n_skipped_no_recording": 200,
+  "live_calls_allowed": false,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "extract_v1",
+  "status": "NOT RUN: no recorded LLM responses for the evaluation sample (cache empty, no API key). Run `python -m eval.fill_cache` with ANTHROPIC_API_KEY, then rerun this script."
+}

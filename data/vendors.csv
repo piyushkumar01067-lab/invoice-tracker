@@ -1,0 +1,61 @@
+vendor_id,name,category,country,payment_terms,bank_account_token,bank_changed_on,onboarded_on,status,paid_before_window,address,contact
+V001,Fowler Packaging Inc.,corrugated,US,Net 30,BANK-10000,,2020-07-03,active,55,"433 Jill Springs, New Roberttown",David Guzman
+V002,Hoffman Plastics Inc.,resin,US,Net 60,BANK-10007,,2018-12-23,active,171,"79402 Peterson Drives Apt. 511, Davisstad",Renee Blair
+V003,Herrera Bonding Inc.,adhesives,US,Net 30,BANK-10014,,2020-08-10,active,149,"84959 Janet Cape Apt. 413, South Joshuastad",Henry Santiago
+V004,Miles Print Labels Inc.,labels,US,Net 60,BANK-10021,,2024-02-11,active,127,"283 Steven Groves, Lake Mark",Amy Underwood
+V005,Trujillo Pallet Ltd.,pallets,US,Net 30,BANK-10028,2025-03-15,2019-10-16,active,198,"1395 Diana Locks Suite 242, Lake Anna",Kevin Hurst
+V006,Ross Inks & Coatings Co.,ink,US,Net 30,BANK-10035,,2021-10-10,active,46,"87101 Courtney Turnpike, Carlsonfurt",Zachary Rice
+V007,Maddox Packaging Ltd.,corrugated,US,Net 45,BANK-10042,,2020-12-19,active,31,"184 Rodriguez Mews, South Aaron",Michelle Stanton
+V008,Gill Plastics Ltd.,resin,US,Net 45,BANK-10049,,2018-11-19,active,161,"489 Eric Track, New Stephanie",Tamara George
+V009,Burns Bonding Corp.,adhesives,CA,Net 45,BANK-10056,,2024-06-22,active,69,"4303 Christopher Oval, Port Amandaberg",John Pierce
+V010,Baker Print Labels Inc.,labels,US,Net 30,BANK-10063,,2021-03-31,active,40,"83465 Lam Mission Apt. 331, Andrewside",Daniel Jones
+V011,Welch Pallet Inc.,pallets,US,Net 45,BANK-10070,,2022-02-03,active,61,"05183 Caldwell Forest, Lake Selena",Kaitlyn Mueller
+V012,Aguirre Inks & Coatings Co.,ink,US,Net 45,BANK-10077,,2018-10-20,active,175,"16566 Shields Center, North Richardmouth",Ashley Lee
+V013,Herrera Paperboard Corp.,corrugated,US,Net 30,BANK-10084,,2023-03-09,active,117,"2473 Scott Wall, North Deniseside",Tracy House
+V014,Allison Resin Corp.,resin,US,Net 45,BANK-10091,,2018-08-18,active,78,"7736 Franklin Alley, Bakermouth",Michael Cross
+V015,Logan Adhesives Co.,adhesives,US,Net 30,BANK-10098,,2020-05-14,active,165,"34309 Julie Centers Apt. 978, North Susan",Cody Larson
+V016,Young Labels Ltd.,labels,US,Net 60,BANK-10105,,2023-02-23,active,56,"399 Christine Manor, Sarahborough",Emily Baker
+V017,Anderson Pallets & Crates LLC,pallets,US,Net 60,BANK-10112,,2024-01-17,active,87,"5107 Charles Forest Suite 251, West Justin",Joshua Turner
+V018,Riggs Pigments Corp.,ink,US,Net 60,BANK-10119,2025-08-17,2022-06-24,active,112,"841 Joseph Coves, West Juan",Grant Watts
+V019,Wagner Carton Inc.,corrugated,US,Net 30,BANK-10126,,2019-09-19,active,180,"16400 Wise Route Suite 278, Hoffmanville",Stephen Mckee
+V020,Gardner Polymers Ltd.,resin,US,Net 45,BANK-10133,,2022-04-13,active,172,"826 Bobby Lakes Apt. 533, West Kimberlychester",Nicole Frost
+V021,Thompson Glue Works Corp.,adhesives,US,Net 60,BANK-10140,,2021-10-25,active,48,"25634 Kristin Coves Suite 073, Port Samantha",Robert Savage
+V022,Walker Label Co Ltd.,labels,US,Net 30,BANK-10147,,2020-12-14,active,148,"5414 May Locks, Sheilaville",Debbie Carpenter
+V023,Johnson Pallet Co.,pallets,US,Net 60,BANK-10154,2025-07-12,2020-03-25,active,59,"5698 Paul Ports Apt. 406, New Saraside",Teresa Mclaughlin
+V024,Gonzalez Inks & Coatings LLC,ink,US,Net 60,BANK-10161,,2018-01-03,active,173,"59514 Estrada Islands Suite 482, South Elizabeth",Paul Thompson
+V025,Carroll Corrugate Ltd.,corrugated,US,Net 45,BANK-10168,,2021-06-13,active,81,"044 Russell Prairie Suite 777, New Thomas",Rebecca Jackson
+V026,Robertson Plastics Inc.,resin,US,Net 45,BANK-10175,2025-07-14,2018-10-11,active,156,"34332 Brandon Mountains Apt. 769, Lake Heather",David Douglas Jr.
+V027,Carrillo Glue Works Ltd.,adhesives,CA,Net 30,BANK-10182,,2020-12-21,active,155,"3287 Angela Vista, South Dennismouth",Victoria Larson
+V028,Vance Labels Corp.,labels,US,Net 60,BANK-10189,,2020-04-03,active,99,"727 Green Gateway Suite 873, Scottport",George Orozco
+V029,Miller Pallets & Crates Co.,pallets,US,Net 60,BANK-10196,,2023-01-24,active,50,"62316 Rivera Mountain, Brownchester",Randy Shah
+V030,Smith Ink LLC,ink,US,Net 30,BANK-10203,,2024-03-18,active,78,"0546 Medina Street Apt. 734, Tuckerfurt",Michael Powell
+V031,Martin Paperboard Inc.,corrugated,US,Net 60,BANK-10210,,2018-08-30,active,78,"98069 Christopher Meadow Apt. 720, Nicholasborough",George Hobbs
+V032,Ramirez Polymers Inc.,resin,CA,Net 30,BANK-10217,,2023-10-07,active,80,"1708 Zoe Keys Apt. 100, East Mary",Cynthia Wells
+V033,Wilson Bonding Ltd.,adhesives,US,Net 30,BANK-10224,2025-12-23,2024-05-27,active,167,"4529 Kimberly Estates, Danieltown",Laura Odonnell
+V034,Brooks Label Co LLC,labels,US,Net 45,BANK-10231,,2020-02-19,active,44,"93149 Laura Port, West Amandastad",Matthew Smith
+V035,Fisher Pallet Ltd.,pallets,US,Net 45,BANK-10238,2025-03-20,2023-03-28,active,33,"65726 Jessica Run Suite 987, Grahamshire",Samuel Rivas
+V036,Miller Pigments Inc.,ink,US,Net 60,BANK-10245,,2021-10-21,active,47,"79965 Troy Islands Apt. 735, Matthewview",Kellie Lee
+V037,Russell Paperboard Corp.,corrugated,US,Net 45,BANK-10252,,2020-01-22,active,91,"777 Christopher Forges, Holtport",Jackie Tran
+V038,Cooper Resin LLC,resin,CA,Net 30,BANK-10259,,2022-12-21,active,160,"7444 David Fields Suite 182, East Joanna",Kevin Wolf
+V039,Phillips Adhesives LLC,adhesives,US,Net 45,BANK-10266,,2020-05-25,active,122,"40824 Terri Plaza Suite 271, New Justinfort",Cody Williams
+V040,Everett Labels LLC,labels,US,Net 45,BANK-10273,,2020-12-22,active,136,"16719 Edward Valleys Suite 131, Obrienbury",Jamie Kerr
+V041,Chapman Skid Corp.,pallets,US,Net 45,BANK-10280,,2019-09-27,active,68,"9909 Stacey Fords Apt. 412, East Andrea",Jason Norris
+V042,Johnson Ink Corp.,ink,US,Net 30,BANK-10287,2025-05-31,2021-07-08,active,34,"471 Sandra Turnpike Apt. 618, Lake Edward",Charles Brown
+V043,Sparks Packaging Corp.,corrugated,US,Net 60,BANK-10294,,2019-10-07,active,34,"1746 Mason Park Suite 190, Navarroview",Darryl Craig
+V044,Valencia Plastics Inc.,resin,CA,Net 30,BANK-10301,,2018-10-06,active,192,"490 Thomas Run, Moonburgh",Jessica Olsen DVM
+V045,Bates Bonding Co.,adhesives,US,Net 60,BANK-10308,,2021-07-10,active,81,"071 King Crescent Suite 808, Gutierrezborough",Lisa Jimenez
+V046,Ramos Label Co Ltd.,labels,US,Net 60,BANK-10315,,2021-05-13,active,137,"48247 Martinez Roads, Lake Eric",Kristen Davis
+V047,Durham Pallet Ltd.,pallets,US,Net 60,BANK-10322,,2019-02-14,active,38,"27484 Davenport Mountains Apt. 782, Leehaven",Breanna Jones
+V048,Barton Pigments LLC,ink,US,Net 30,BANK-10329,,2021-11-30,active,37,"8404 Monroe Prairie Suite 278, Reedside",Jamie Cantu
+V049,Pollard Corrugate LLC,corrugated,US,Net 60,BANK-10336,,2021-05-24,active,176,"636 Louis Mountains, Hughesberg",Andrew Shaw MD
+V050,Alexander Resin Inc.,resin,CA,Net 30,BANK-10343,2025-04-29,2020-12-19,active,49,"26217 Morgan Square Suite 158, Finleyfort",Amanda Jones
+V051,Schultz Bonding Inc.,adhesives,US,Net 45,BANK-10350,,2025-02-04,active,0,"2400 Flynn Hill, Nicholasberg",Jason Maldonado
+V052,White Labels Co.,labels,US,Net 60,BANK-10357,,2025-04-16,active,0,"96937 Jesse Route, Stevetown",Julie Roberts
+V053,Jones Skid Ltd.,pallets,US,Net 30,BANK-10364,,2025-06-04,active,0,"464 Bruce Flat Suite 713, Armstrongshire",Michael Johnson
+V054,Greer Ink Corp.,ink,US,Net 45,BANK-10371,,2025-07-27,active,0,"0909 Wall Heights Apt. 953, New John",Patricia Becker
+V055,Taylor Paperboard Ltd.,corrugated,US,Net 45,BANK-10378,,2025-09-19,active,0,"047 Bethany Street, North Renee",Jason Gonzalez
+V056,Buchanan Resin LLC,resin,US,Net 60,BANK-10385,,2025-11-16,active,0,"842 Sloan Orchard Suite 517, East Karenbury",Misty Whitney
+V057,Smith Adhesives LLC,adhesives,US,Net 45,BANK-10392,,2026-01-16,active,0,"5496 Rodriguez Fort, Johnsonside",Leonard Holland
+V058,Reid Print Labels LLC,labels,US,Net 60,BANK-10399,,2026-03-09,active,0,"461 Brandon Camp Suite 711, New Derek",Michael Paul
+V059,Bautista Pallet Ltd.,pallets,US,Net 45,BANK-10406,2026-07-06,2021-03-01,active,98,"261 Gilbert Harbors Apt. 537, Sampsonstad",Michael Stephens
+V060,Levine Ink LLC,ink,US,Net 30,BANK-10413,,2026-07-01,active,0,"64317 Elizabeth Row Apt. 053, Port Anne",Phillip Clark

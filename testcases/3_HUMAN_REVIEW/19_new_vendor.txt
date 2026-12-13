@@ -1,0 +1,20 @@
+Levine Ink LLC
+64317 Elizabeth Row Apt. 053, Port Anne
+--------------------------------------------
+INVOICE
+Invoice No: LI-D0708-574
+Invoice Date: 2026-07-08
+PO Number: PO-11819
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 30
+
+
+Item | Qty | Unit Price | Amount
+Flexo Ink Cyan 20L Pail | 15 | 110.22 | 1,653.30
+
+Subtotal: 1,653.30
+Tax (8.25%): 136.40
+TOTAL DUE (USD): 1,789.70
+
+
+Thank you for your business.

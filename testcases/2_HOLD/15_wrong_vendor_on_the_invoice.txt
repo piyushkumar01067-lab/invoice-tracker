@@ -1,0 +1,22 @@
+Chapman Skid Corp.
+79402 Peterson Drives Apt. 511, Davisstad
+--------------------------------------------
+INVOICE
+Invoice No: HP-D0827-542
+Invoice Date: 2026-08-27
+PO Number: PO-11787
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 60
+
+
+Item | Qty | Unit Price | Amount
+PET Resin Pellets Food Grade | 827 | 1.7925 | 1,482.40
+Polypropylene Copolymer Resin | 1048 | 1.4139 | 1,481.77
+
+Subtotal: 2,964.17
+Tax (8.25%): 244.54
+TOTAL DUE (USD): 3,208.71
+Remit to account: BANK-10007
+
+
+Thank you for your business.

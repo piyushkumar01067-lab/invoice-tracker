@@ -1,0 +1,21 @@
+Fowler Packaging Inc.
+433 Jill Springs, New Roberttown
+--------------------------------------------
+INVOICE
+Invoice No: FP-D0826-541
+Invoice Date: 2026-08-26
+PO Number: PO-11786
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 30
+
+
+Item | Qty | Unit Price | Amount
+Corrugated Board C-Flute 1000x700mm | 1877 | 0.9028 | 1,694.56
+
+Subtotal: 1,694.56
+Tax (8.25%): 139.80
+TOTAL DUE (USD): 2,064.45
+Remit to account: BANK-10000
+
+
+Thank you for your business.

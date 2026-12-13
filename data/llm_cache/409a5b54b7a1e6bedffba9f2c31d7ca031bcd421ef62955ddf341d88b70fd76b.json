@@ -1,0 +1,8 @@
+{
+ "prompt_version": "extract_v1",
+ "model": "gemini-3.5-flash-lite",
+ "input_tokens": 743,
+ "output_tokens": 300,
+ "text": "{\n  \"vendor_name\": \"Walker Label Co Ltd.\",\n  \"invoice_number\": \"WL-D0727-001\",\n  \"po_number\": \"PO-11721\",\n  \"invoice_date\": \"2026-07-27\",\n  \"currency\": \"USD\",\n  \"lines\": [\n    {\n      \"description\": \"Thermal Labels 100x150mm Roll\",\n      \"qty\": 76,\n      \"unit_price\": 6.5468,\n      \"line_total\": 497.56\n    },\n    {\n      \"description\": \"Barcode Labels 50x25mm Roll\",\n      \"qty\": 127,\n      \"unit_price\": 3.8627,\n      \"line_total\": 490.56\n    }\n  ],\n  \"subtotal\": 988.12,\n  \"tax\": 81.52,\n  \"total\": 1069.64,\n  \"bank_token_mentioned\": null,\n  \"extraction_confidence\": 1.0,\n  \"suspicious_instructions_found\": false,\n  \"notes\": \"Extracted all fields successfully.\"\n}",
+ "recorded_at": "2026-12-13T21:51:29Z"
+}

@@ -1,0 +1,22 @@
+Anderson Palleets & Crates LLC
+5107 Charles Forest Suite 251, West Justin
+--------------------------------------------
+INVOICE
+Invoice No: APC-D0730-514
+Invoice Date: 2026-07-30
+PO Number: PO-11759
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 60
+
+
+Item | Qty | Unit Price | Amount
+Pallet Collar 1200x800 | 45 | 10.03 | 451.35
+Plastic Pallet 1200x1000 | 10 | 46.38 | 463.80
+
+Subtotal: 915.15
+Tax (8.25%): 75.50
+TOTAL DUE (USD): 990.65
+Remit to account: BANK-10112
+
+
+Thank you for your business.

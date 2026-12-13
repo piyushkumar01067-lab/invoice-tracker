@@ -1,0 +1,21 @@
+Logan Adhesives Co.
+34309 Julie Centers Apt. 978, North Susan
+--------------------------------------------
+INVOICE
+Invoice No: LA-D0728-512
+Invoice Date: 2026-07-28
+PO Number: PO-11757
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 30
+
+
+Item | Qty | Unit Price | Amount
+Pressure Sensitive Adhesive 18L Pail | 21 | 138.15 | 2,901.15
+
+Subtotal: 2,901.15
+Tax (8.25%): 239.34
+TOTAL DUE (USD): 3,140.49
+Remit to account: BANK-10098
+
+
+Thank you for your business.

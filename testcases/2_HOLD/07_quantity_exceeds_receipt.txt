@@ -1,0 +1,21 @@
+Sparks Packaging Corp.
+1746 Mason Park Suite 190, Navarroview
+--------------------------------------------
+INVOICE
+Invoice No: SP-D0819-534
+Invoice Date: 2026-08-19
+PO Number: PO-11779
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 60
+
+
+Item | Qty | Unit Price | Amount
+Corrugated Board B-Flute 1200x800mm | 1229 | 1.0438 | 1,282.83
+
+Subtotal: 1,282.83
+Tax (8.25%): 105.83
+TOTAL DUE (USD): 1,388.66
+Remit to account: BANK-10294
+
+
+Thank you for your business.

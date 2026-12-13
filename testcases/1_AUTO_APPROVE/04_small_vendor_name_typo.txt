@@ -1,0 +1,22 @@
+Madox Packaging Ltd.
+184 Rodriguez Mews, South Aaron
+--------------------------------------------
+INVOICE
+Invoice No: MP-D0720-504
+Invoice Date: 2026-07-20
+PO Number: PO-11749
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+Corrugated Board C-Flute 1000x700mm | 823 | 0.7934 | 652.97
+Corrugated Dividers 600x400mm | 3656 | 0.1787 | 653.33
+
+Subtotal: 1,306.30
+Tax (8.25%): 107.77
+TOTAL DUE (USD): 1,414.07
+Remit to account: BANK-10042
+
+
+Thank you for your business.

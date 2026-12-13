@@ -1,0 +1,21 @@
+Cooper Resin LLC
+7444 David Fields Suite 182, East Joanna
+--------------------------------------------
+INVOICE
+Invoice No: CR-D0815-530
+Invoice Date: 2026-08-15
+PO Number: PO-11775
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 30
+
+
+Item | Qty | Unit Price | Amount
+PET Resin Pellets Food Grade | 1144 | 2.0928 | 2,394.16
+
+Subtotal: 2,394.16
+Tax (8.25%): 197.52
+TOTAL DUE (USD): 2,591.68
+Remit to account: BANK-10259
+
+
+Thank you for your business.

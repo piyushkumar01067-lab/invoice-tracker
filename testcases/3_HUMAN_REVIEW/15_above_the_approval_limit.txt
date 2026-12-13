@@ -1,0 +1,22 @@
+Miller Pigments Inc.
+79965 Troy Islands Apt. 735, Matthewview
+--------------------------------------------
+INVOICE
+Invoice No: MP-D0924-570
+Invoice Date: 2026-09-24
+PO Number: PO-11815
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 60
+
+
+Item | Qty | Unit Price | Amount
+Solvent Wash 200L Drum | 28 | 149.78 | 4,193.84
+Flexo Ink Cyan 20L Pail | 35 | 116.97 | 4,093.95
+
+Subtotal: 8,287.79
+Tax (8.25%): 683.74
+TOTAL DUE (USD): 8,971.53
+Remit to account: BANK-10245
+
+
+Thank you for your business.

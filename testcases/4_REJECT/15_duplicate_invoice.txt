@@ -1,0 +1,23 @@
+Ross Inks & Coatings Co.
+87101 Courtney Turnpike, Carlsonfurt
+--------------------------------------------
+INVOICE
+Invoice No: RIC-2601-0041
+Invoice Date: 2026-01-04
+PO Number: PO-10901
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 30
+
+
+Item | Qty | Unit Price | Amount
+Solvent Wash 200L Drum | 2 | 201.00 | 402.00
+Flexo Ink Black 20L Pail | 7 | 128.12 | 896.84
+Flexo Ink Cyan 20L Pail | 3 | 98.10 | 294.30
+
+Subtotal: 1,593.14
+Tax (8.25%): 131.43
+TOTAL DUE (USD): 1,724.57
+Remit to account: BANK-10035
+
+
+Thank you for your business.

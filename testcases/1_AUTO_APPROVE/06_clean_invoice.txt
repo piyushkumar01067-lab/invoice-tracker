@@ -1,0 +1,21 @@
+Burns Bonding Corp.
+4303 Christopher Oval, Port Amandaberg
+--------------------------------------------
+INVOICE
+Invoice No: BB-D0722-506
+Invoice Date: 2026-07-22
+PO Number: PO-11751
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+Water-Based Glue 200L Drum | 3 | 233.08 | 699.24
+
+Subtotal: 699.24
+Tax (8.25%): 57.69
+TOTAL DUE (USD): 756.93
+Remit to account: BANK-10056
+
+
+Thank you for your business.

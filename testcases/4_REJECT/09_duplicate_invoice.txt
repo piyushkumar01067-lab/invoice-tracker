@@ -1,0 +1,21 @@
+Aguirre Inks & Coatings Co.
+16566 Shields Center, North Richardmouth
+--------------------------------------------
+INVOICE
+Invoice No: AIC-2606-0031
+Invoice Date: 2026-06-19
+PO Number: PO-11170
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+Flexo Ink Black 20L Pail | 4 | 136.07 | 544.28
+Solvent Wash 200L Drum | 1 | 149.00 | 149.00
+
+Subtotal: 693.28
+Tax (8.25%): 57.20
+TOTAL DUE (USD): 750.48
+
+
+Thank you for your business.

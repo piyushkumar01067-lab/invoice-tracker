@@ -1,0 +1,21 @@
+Hoffman Plastics Inc.
+79402 Peterson Drives Apt. 511, Davisstad
+--------------------------------------------
+INVOICE
+Invoice No: HP-D0725-584
+Invoice Date: 2026-07-25
+PO Number: PO-99000
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 60
+
+
+Item | Qty | Unit Price | Amount
+HDPE Resin Pellets Grade A | 796 | 1.1355 | 903.86
+
+Subtotal: 903.86
+Tax (8.25%): 74.57
+TOTAL DUE (USD): 978.43
+Remit to account: BANK-10007
+
+
+Thank you for your business.

@@ -1,0 +1,22 @@
+Walker Label Co Ltd.
+5414 May Locks, Sheilaville
+--------------------------------------------
+INVOICE
+Invoice No: WL-D0803-518
+Invoice Date: 2026-08-03
+PO Number: PO-11763
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 30
+
+
+Item | Qty | Unit Price | Amount
+Barcode Labels 50x25mm Roll | 223 | 3.9091 | 871.73
+Thermal Labels 100x150mm Roll | 133 | 6.4692 | 860.40
+
+Subtotal: 1,732.13
+Tax (8.25%): 142.90
+TOTAL DUE (USD): 1,875.03
+Remit to account: BANK-10147
+
+
+Thank you for your business.

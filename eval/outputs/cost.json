@@ -1,0 +1,76 @@
+{
+  "assumptions": [
+    {
+      "item": "Monthly invoice volume",
+      "value": "2,000",
+      "basis": "assumption (task default)"
+    },
+    {
+      "item": "LLM calls per decision",
+      "value": "1 extraction + 22.1% x 1 explanation = 1.22",
+      "basis": "flagged share from holdout eval (rules+ML): HOLD/REVIEW/REJECT = 22.1%"
+    },
+    {
+      "item": "Extraction tokens in / out",
+      "value": "599 / 110",
+      "basis": "ESTIMATE (chars/4); no recorded calls yet"
+    },
+    {
+      "item": "Explanation tokens in / out",
+      "value": "401 / 130",
+      "basis": "ESTIMATE (chars/4); no recorded calls yet"
+    },
+    {
+      "item": "Price per 1M tokens in / out (USD)",
+      "value": "1.0 / 5.0",
+      "basis": "PLACEHOLDER: verify current pricing before quoting"
+    },
+    {
+      "item": "Share reviewed by a person (HOLD + HUMAN_REVIEW)",
+      "value": "16.0%",
+      "basis": "holdout eval, rules+ML"
+    },
+    {
+      "item": "Minutes per review",
+      "value": "6.0",
+      "basis": "assumption"
+    },
+    {
+      "item": "Loaded hourly rate (USD)",
+      "value": "45.0",
+      "basis": "assumption"
+    },
+    {
+      "item": "Hosting per month (USD)",
+      "value": "0.0",
+      "basis": "assumption: Streamlit Community Cloud free tier"
+    },
+    {
+      "item": "Manual baseline minutes per invoice",
+      "value": "8.0",
+      "basis": "assumption (every invoice handled by hand)"
+    }
+  ],
+  "per_decision_usd": {
+    "llm": 0.0013783841675338191,
+    "human_review": 0.7211238293444329,
+    "hosting": 0.0,
+    "total": 0.7225022135119666,
+    "llm_share_of_total": 0.0019077923108826425,
+    "human_share_of_total": 0.9980922076891174
+  },
+  "monthly_usd": {
+    "llm": 2.756768335067638,
+    "human_review": 1442.2476586888658,
+    "hosting": 0.0,
+    "total": 1445.0044270239332,
+    "calls_per_month": 2441.207075962539
+  },
+  "manual_baseline_per_invoice_usd": 6.0,
+  "manual_baseline_monthly_usd": 12000.0,
+  "tokens_source": {
+    "extract_v1": "ESTIMATE (chars/4); no recorded calls yet",
+    "explain_v1": "ESTIMATE (chars/4); no recorded calls yet"
+  },
+  "pricing_is_placeholder": true
+}

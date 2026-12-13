@@ -1,0 +1,22 @@
+Durham Pallet Ltd.
+27484 Davenport Mountains Apt. 782, Leehaven
+--------------------------------------------
+INVOICE
+Invoice No: DP-D0823-538
+Invoice Date: 2026-08-23
+PO Number: PO-11783
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 60
+
+
+Item | Qty | Unit Price | Amount
+Plastic Pallet 1200x1000 | 10 | 60.43 | 604.30
+Wooden Pallet EUR 1200x800 | 31 | 18.26 | 566.06
+
+Subtotal: 1,170.36
+Tax (8.25%): 96.55
+TOTAL DUE (USD): 1,266.91
+Remit to account: BANK-10322
+
+
+Thank you for your business.

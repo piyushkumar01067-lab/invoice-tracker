@@ -1,0 +1,21 @@
+Logan Adhesives Co.
+34309 Julie Centers Apt. 978, North Susan
+--------------------------------------------
+INVOICE
+Invoice No: LA-D0806-602
+Invoice Date: 2026-08-06
+PO Number: PO-99018
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 30
+
+
+Item | Qty | Unit Price | Amount
+Water-Based Glue 200L Drum | 7 | 219.73 | 1,538.11
+
+Subtotal: 1,538.11
+Tax (8.25%): 126.89
+TOTAL DUE (USD): 1,665.00
+Remit to account: BANK-10098
+
+
+Thank you for your business.

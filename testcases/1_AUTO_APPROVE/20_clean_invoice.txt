@@ -1,0 +1,21 @@
+Carroll Corrugate Ltd.
+044 Russell Prairie Suite 777, New Thomas
+--------------------------------------------
+INVOICE
+Invoice No: CC-D0805-520
+Invoice Date: 2026-08-05
+PO Number: PO-11765
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+Corrugated Board B-Flute 1200x800mm | 1055 | 0.8566 | 903.71
+
+Subtotal: 903.71
+Tax (8.25%): 74.56
+TOTAL DUE (USD): 978.27
+Remit to account: BANK-10168
+
+
+Thank you for your business.

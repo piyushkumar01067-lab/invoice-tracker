@@ -1,0 +1,21 @@
+Bautista Pallet Ltd.
+261 Gilbert Harbors Apt. 537, Sampsonstad
+--------------------------------------------
+INVOICE
+Invoice No: BP-D0720-568
+Invoice Date: 2026-07-20
+PO Number: PO-11813
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+Plastic Pallet 1200x1000 | 24 | 57.40 | 1,377.60
+
+Subtotal: 1,377.60
+Tax (8.25%): 113.65
+TOTAL DUE (USD): 1,491.25
+Remit to account: BANK-10406
+
+
+Thank you for your business.

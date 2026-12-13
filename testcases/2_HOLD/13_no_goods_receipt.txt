@@ -1,0 +1,21 @@
+Pollard Corrugate LLC
+636 Louis Mountains, Hughesberg
+--------------------------------------------
+INVOICE
+Invoice No: PC-D0825-540
+Invoice Date: 2026-08-25
+PO Number: PO-11785
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 60
+
+
+Item | Qty | Unit Price | Amount
+Corrugated Dividers 600x400mm | 7191 | 0.1789 | 1,286.47
+
+Subtotal: 1,286.47
+Tax (8.25%): 106.13
+TOTAL DUE (USD): 1,392.60
+Remit to account: BANK-10336
+
+
+Thank you for your business.

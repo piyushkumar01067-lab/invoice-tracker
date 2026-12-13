@@ -1,0 +1,21 @@
+Gardner Polymers Ltd.
+826 Bobby Lakes Apt. 533, West Kimberlychester
+--------------------------------------------
+INVOICE
+Invoice No: GP-D0801-516
+Invoice Date: 2026-08-01
+PO Number: PO-11761
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+PET Resin Pellets Food Grade | 586 | 1.9181 | 1,124.01
+
+Subtotal: 1,124.01
+Tax (8.25%): 92.73
+TOTAL DUE (USD): 1,216.74
+Remit to account: BANK-10133
+
+
+Thank you for your business.

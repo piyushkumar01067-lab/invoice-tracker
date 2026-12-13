@@ -1,0 +1,22 @@
+Maddox Packaging Ltd.
+184 Rodriguez Mews, South Aaron
+--------------------------------------------
+INVOICE
+Invoice No: MP-D0729-590
+Invoice Date: 2026-07-29
+PO Number: PO-99006
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+Corrugated Board B-Flute 1200x800mm | 1340 | 0.8289 | 1,110.73
+Corrugated Board C-Flute 1000x700mm | 1400 | 0.7934 | 1,110.76
+
+Subtotal: 2,221.49
+Tax (8.25%): 183.27
+TOTAL DUE (USD): 2,404.76
+Remit to account: BANK-10042
+
+
+Thank you for your business.

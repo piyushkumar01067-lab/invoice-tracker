@@ -1,0 +1,39 @@
+{
+  "kind": "logistic",
+  "comparison": {
+    "logistic": {
+      "cv_auc": 0.9993724158298878,
+      "cv_avg_precision": 0.9656064673523841
+    },
+    "boosting": {
+      "cv_auc": 0.9972497046662729,
+      "cv_avg_precision": 0.9311869642702871
+    }
+  },
+  "n_train_residual": 1725,
+  "n_positive": 32,
+  "threshold": 0.65,
+  "max_false_hold_on_train": 0.01,
+  "features": [
+    "price_dev_max",
+    "unmatched_lines",
+    "qty_ratio_max",
+    "log_total",
+    "total_over_limit",
+    "amount_z",
+    "total_vs_vendor_mean",
+    "vendor_paid_log",
+    "vendor_age_days",
+    "days_since_bank_change",
+    "days_since_po",
+    "weekday",
+    "is_weekend",
+    "round_100",
+    "n_lines",
+    "name_sim",
+    "extraction_conf",
+    "vendor_invoices_7d",
+    "in_split_band"
+  ],
+  "selection_rule": "logistic unless boosting CV AUC is >0.01 higher (explainability)"
+}

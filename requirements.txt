@@ -1,0 +1,13 @@
+streamlit==1.38.0
+pandas==2.2.2
+numpy==1.26.4
+scipy==1.16.3
+scikit-learn==1.7.2
+joblib==1.5.2
+rapidfuzz==3.14.7
+pydantic==2.9.2
+pypdf==7.3.1
+faker==40.69.0
+anthropic==2.20.0
+pytest==9.1.1
+pyarrow==17.0.0

@@ -1,0 +1,21 @@
+Welch Pallet Inc.
+05183 Caldwell Forest, Lake Selena
+--------------------------------------------
+INVOICE
+Invoice No: WP-2601-0029
+Invoice Date: 2026-01-10
+PO Number: PO-11247
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 45
+
+
+Item | Qty | Unit Price | Amount
+Wooden Pallet EUR 1200x800 | 27 | 17.67 | 477.09
+Pallet Collar 1200x800 | 121 | 7.0509 | 853.16
+
+Subtotal: 1,330.25
+Tax (8.25%): 109.75
+TOTAL DUE (USD): 1,440.00
+
+
+Thank you for your business.

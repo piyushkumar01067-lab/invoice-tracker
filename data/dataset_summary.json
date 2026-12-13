@@ -1,0 +1,36 @@
+{
+  "n_invoices": 3201,
+  "n_demo": 28,
+  "n_vendors": 60,
+  "n_pos": 1847,
+  "n_receipts": 5852,
+  "split": {
+    "train": 2240,
+    "holdout": 961
+  },
+  "error_type_counts": {
+    "clean": 1632,
+    "price_within_tolerance": 800,
+    "clean_high_value": 107,
+    "prompt_injection": 95,
+    "price_over_tolerance": 90,
+    "qty_exceeds_receipt": 60,
+    "duplicate_invoice": 60,
+    "tax_or_total_arithmetic_error": 45,
+    "vendor_name_typo": 45,
+    "no_goods_receipt": 45,
+    "anomalous_amount": 45,
+    "unknown_po": 45,
+    "po_closed": 40,
+    "split_invoice_attack": 36,
+    "new_vendor_high_value": 32,
+    "bank_change_fraud": 24
+  },
+  "true_route_counts": {
+    "AUTO_APPROVE": 2449,
+    "HUMAN_REVIEW": 383,
+    "HOLD": 224,
+    "REJECT": 145
+  },
+  "label_source": "generator (constructed ground truth, no human auditors)"
+}

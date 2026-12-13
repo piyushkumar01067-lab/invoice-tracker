@@ -1,0 +1,21 @@
+Baker Print Labels Inc.
+83465 Lam Mission Apt. 331, Andrewside
+--------------------------------------------
+INVOICE
+Invoice No: BPL-D0801-594
+Invoice Date: 2026-08-01
+PO Number: PO-11836
+Bill To: Northfield Packaging Co.
+Payment Terms: Net 30
+
+
+Item | Qty | Unit Price | Amount
+Barcode Labels 50x25mm Roll | 339 | 3.0903 | 1,047.61
+
+Subtotal: 1,047.61
+Tax (8.25%): 86.43
+TOTAL DUE (USD): 1,134.04
+Remit to account: BANK-10063
+
+
+Thank you for your business.
