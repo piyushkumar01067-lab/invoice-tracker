@@ -173,7 +173,7 @@ Rules-only for comparison (same columns, auto-approved n): anomalous_amount 12, 
 
 ## 9. Tests
 
-- `pytest --collect-only`: 83 tests collected in 0.82s; real-API tests are marked `live` and skipped by default.
+- `pytest --collect-only`: 84 tests collected in 0.84s; real-API tests are marked `live` and skipped by default.
 
 ## 10. Cases NOT tested
 

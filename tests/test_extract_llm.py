@@ -7,6 +7,8 @@ import pytest
 
 import config
 from core import extract, llm, pipeline, samples
+from core.extract import Extraction
+from pydantic import ValidationError
 from tests.helpers import codes, payments, submit
 
 
@@ -117,3 +119,13 @@ def test_live_extraction_roundtrip(conn):
     svc = llm.LLMService.from_config(conn)
     r = pipeline.process_text(conn, svc, samples.sample_text("DEMO-01"))
     assert r.status == "decided"
+
+
+def test_null_notes_is_accepted_without_a_retry():
+    """Gemini replies "notes": null; that alone must not cost a second extraction call."""
+    good = {"vendor_name": "V", "invoice_number": "1", "po_number": "PO-1", "invoice_date": "2026-07-18", "currency": "USD",
+            "lines": [], "subtotal": 1.0, "tax": 0.0, "total": 1.0, "bank_token_mentioned": None,
+            "extraction_confidence": 0.9, "suspicious_instructions_found": False, "notes": None}
+    assert Extraction.model_validate(good).notes == ""
+    with pytest.raises(ValidationError):
+        Extraction.model_validate(dict(good, suspicious_instructions_found=None))  # other fields stay strict

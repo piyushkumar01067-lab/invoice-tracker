@@ -54,6 +54,11 @@ class Extraction(BaseModel):
     suspicious_instructions_found: bool
     notes: str = Field(default="", max_length=500)
 
+    @field_validator("notes", mode="before")
+    @classmethod
+    def _null_notes(cls, v):
+        return "" if v is None else v  # Gemini sends "notes": null for "nothing to note"; only this field is relaxed
+
     @field_validator("invoice_date")
     @classmethod
     def _iso_date(cls, v: str | None) -> str | None:
