@@ -1,6 +1,6 @@
 # Manual end-to-end test cases (run against the deployed app)
 
-Preconditions for all cases: the app is open; `ANTHROPIC_API_KEY` is set in the app's Secrets (the sidebar badge says **LLM mode: LIVE**), or the cache was filled with `python -m eval.fill_cache` (badge says CACHED and the sample texts below are served from recordings). Before **each** case, open **Settings**, tick *I understand this deletes all demo state* and click **Reset demo database** (otherwise a sample you already submitted shows up as a duplicate). Reviewer id on the queue page: any name.
+Preconditions for all cases: the app is open; `GEMINI_API_KEY` (badge **LLM mode: GEMINI**) or `ANTHROPIC_API_KEY` (badge **LLM mode: LIVE**) is set in the app's Secrets, or the cache was filled with `python -m eval.fill_cache` (badge says CACHED and the sample texts below are served from recordings). Before **each** case, open **Settings**, tick *I understand this deletes all demo state* and click **Reset demo database** (otherwise a sample you already submitted shows up as a duplicate). Reviewer id on the queue page: any name.
 
 Each case is also automated in `tests/test_e2e.py` (FakeLLM) and cases 1 and 5 in `tests/test_app.py` (Streamlit AppTest).
 

@@ -83,7 +83,7 @@ Five click-by-click acceptance cases are in `docs/TEST_CASES.md` (and automated 
 app.py                 Streamlit app (5 pages)         config.py   every threshold and LLM setting
 core/trigger.py        intake bounds, injection scan   core/data_access.py, db.py   data layer
 core/llm.py            cache, retries, cap, cost log   core/extract.py, explain.py   the two LLM calls
-core/rules.py          18 deterministic rules          core/features.py, model.py    risk model
+core/rules.py          20 deterministic rules          core/features.py, model.py    risk model
 core/decide.py         route + sealed Decision         core/guards.py, act.py        guards + the only writer
 core/observe.py        audit log, metrics, stop rule   core/pipeline.py              orchestration
 prompts/               extract_v1.txt, explain_v1.txt  data/generate_data.py         synthetic data + texts

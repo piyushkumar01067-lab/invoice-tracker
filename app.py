@@ -387,9 +387,11 @@ def page_settings(conn, svc: LLMService) -> None:
         ("Rule tolerances, windows, prompts, model (config.py, prompts/)", "Process owner, change via code review"),
     ], columns=["setting", "owner"]).set_index("setting"))
     st.subheader("Demo data")
-    st.caption("State is ephemeral and re-seeded from the CSVs on every redeploy. This button wipes it now (including the audit log).")
+    st.caption("State is ephemeral and re-seeded from the CSVs on every redeploy. This button wipes it now (including the audit log, which then starts with a DATABASE_RESET entry). The LLM call log is kept, so the daily LLM cap still counts today's calls.")
     if st.checkbox("I understand this deletes all demo state", key="confirm_reset") and st.button("Reset demo database", key="btn_reset"):
-        db.reset_database()
+        fresh = db.reset_database()
+        observe.log_event(fresh, None, "DATABASE_RESET", outcome="demo_reset",
+                          detail={"llm_calls_kept": observe.llm_calls_today(fresh)})
         for k in ("last_result", "sample_note", "stop_check"):
             st.session_state.pop(k, None)
         st.success("Database re-seeded.")

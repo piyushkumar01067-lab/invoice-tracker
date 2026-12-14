@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import copy
+from datetime import date, timedelta
 
 import pytest
 
 import config
 from core import data_access as da
 from core import rules
+from core.extract import currencies_in_text
 
 P = config.rule_params()
 
@@ -137,6 +139,46 @@ def test_split_detection(base):
     assert run("rule_split", {**inv, "total": lim * 0.3}, {**ctx, "prior": prior})[0]          # not "just under"
     old = [{**prior[0], "invoice_date": (ctx["date"].replace(year=ctx["date"].year - 1)).isoformat()}]
     assert run("rule_split", {**inv, "total": near}, {**ctx, "prior": old})[0]                 # outside the window
+
+
+def test_split_counts_later_dated_invoices_submitted_earlier(base):
+    inv, ctx = base
+    near = P["auto_approve_limit"] * 0.9
+    later = (ctx["date"] + timedelta(days=2)).isoformat()
+    prior = [{"invoice_id": "X", "invoice_number_norm": "X", "invoice_date": later, "total": near, "status": "PAID", "seq": 1}]
+    assert run("rule_split", {**inv, "total": near}, {**ctx, "prior": prior})[1] == "SPLIT_PATTERN"
+    far = [{**prior[0], "invoice_date": (ctx["date"] + timedelta(days=10)).isoformat()}]
+    assert run("rule_split", {**inv, "total": near}, {**ctx, "prior": far})[0]
+
+
+def test_currency(base):
+    inv, ctx = base
+    assert run("rule_currency", inv, ctx)[0]
+    assert run("rule_currency", {**inv, "currency": "EUR"}, ctx)[1] == "CURRENCY_MISMATCH"
+    assert run("rule_currency", {**inv, "currency": "usd"}, ctx)[0]
+    assert run("rule_currency", {**inv, "currencies_seen": ["GBP"]}, ctx)[1] == "CURRENCY_MISMATCH"  # LLM said USD, text says GBP
+
+
+def test_currency_scan_reads_amounts_not_product_names():
+    assert currencies_in_text("TOTAL DUE (EUR): 1,380.97") == ["EUR"]
+    assert currencies_in_text("Currency: EUR (all amounts in euro)") == ["EUR"]
+    assert currencies_in_text("Total: \u00a3687.61") == ["GBP"]
+    assert currencies_in_text("Total 1,234.56 CAD") == ["CAD"]
+    assert currencies_in_text("Wooden Pallet EUR 1200x800 | 192 | 12.88 | 2,472.96") == []
+    assert currencies_in_text("TOTAL DUE (USD): 1,380.97") == []
+
+
+def test_invoice_date(base):
+    inv, ctx = base
+    assert run("rule_invoice_date", inv, ctx)[0]
+    today = date(2026, 12, 14)
+    p = {**P, "today": today}
+    future = today + timedelta(days=P["future_date_grace_days"] + 1)
+    assert run("rule_invoice_date", {**inv, "invoice_date": future.isoformat()}, {**ctx, "date": future}, p)[1] == "INVOICE_DATE_INVALID"
+    soon = today + timedelta(days=P["future_date_grace_days"])
+    assert run("rule_invoice_date", {**inv, "invoice_date": soon.isoformat()}, {**ctx, "date": soon}, p)[0]
+    before_po = date.fromisoformat(ctx["po"]["po_date"]) - timedelta(days=1)
+    assert run("rule_invoice_date", {**inv, "invoice_date": before_po.isoformat()}, {**ctx, "date": before_po})[1] == "INVOICE_DATE_INVALID"
 
 
 def test_new_vendor(base):

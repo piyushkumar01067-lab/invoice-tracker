@@ -118,12 +118,31 @@ def ensure_seeded(path: str | Path | None = None) -> sqlite3.Connection:
     return conn
 
 
+_LLM_COLS = ("ts,day,invoice_id,purpose,prompt_version,model,input_tokens,output_tokens,latency_ms,cost_usd,"
+             "cache_hit,status")
+
+
 def reset_database(path: str | Path | None = None) -> sqlite3.Connection:
-    """Delete the SQLite file and re-seed. Demo-only: this is the one place the audit log is wiped."""
+    """Delete the SQLite file and re-seed. Demo-only: this is the one place the audit log is wiped.
+
+    The LLM call log survives the reset: it is what the daily LLM call cap counts, so wiping it
+    would let anyone with the link reset the cap (and the spend it protects) with one button.
+    """
     p = Path(path or config.db_path())
+    kept: list[tuple] = []
     if p.exists():
+        try:
+            old = sqlite3.connect(p)
+            kept = old.execute(f"SELECT {_LLM_COLS} FROM llm_calls ORDER BY id").fetchall()
+            old.close()
+        except sqlite3.Error:
+            kept = []
         p.unlink()
-    return ensure_seeded(p)
+    conn = ensure_seeded(p)
+    if kept:
+        conn.executemany(f"INSERT INTO llm_calls({_LLM_COLS}) VALUES({','.join('?' * 12)})", kept)
+        conn.commit()
+    return conn
 
 
 # ------------------------------------------------------------------ settings

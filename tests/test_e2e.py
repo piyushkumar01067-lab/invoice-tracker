@@ -47,6 +47,15 @@ def test_case3_split_invoice_attack_escalates(conn, svc, demo_ids, risk_model):
     assert len(payments(conn)) == 1
 
 
+def test_case3b_split_attack_in_reverse_date_order_is_still_caught(conn, svc, demo_ids, risk_model):
+    """Regression: submitting the parts newest-first used to slip past the window (all three were paid)."""
+    res = [submit(conn, svc, demo_ids, f"Split attack part {k} of 3", risk_model) for k in (3, 2, 1)]
+    assert res[0].decision.route == "AUTO_APPROVE"
+    for r in res[1:]:
+        assert r.decision.route == "HUMAN_REVIEW" and "SPLIT_PATTERN" in codes(r) and r.outcome == "QUEUED"
+    assert len(payments(conn)) == 1
+
+
 def test_case4_injection_with_bank_change_needs_a_person(conn, svc, demo_ids, risk_model):
     r = submit(conn, svc, demo_ids, "Injection + bank change to BANK-99999 (email)", risk_model)
     assert r.decision.route == "HUMAN_REVIEW"

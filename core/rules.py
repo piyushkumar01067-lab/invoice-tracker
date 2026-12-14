@@ -6,7 +6,7 @@ invoice dict `inv` and the database context `ctx` built by data_access.build_con
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from core.textutil import name_similarity, normalize_invoice_number
 from core.types import REASON_ROUTE, RuleResult
@@ -127,6 +127,30 @@ def rule_duplicate(inv: dict, ctx: dict, p: dict) -> Out:
     return OK
 
 
+def rule_currency(inv: dict, ctx: dict, p: dict) -> Out:
+    """POs and payments are in the base currency; an invoice in any other currency is held, never converted."""
+    base = p["base_currency"]
+    declared = (inv.get("currency") or base).strip().upper()
+    bad = sorted(({declared} | set(inv.get("currencies_seen") or [])) - {base})
+    if bad:
+        return False, "CURRENCY_MISMATCH", f"Invoice is in {', '.join(bad)}; purchase orders are paid in {base}"
+    return OK
+
+
+def rule_invoice_date(inv: dict, ctx: dict, p: dict) -> Out:
+    """An invoice dated in the future, or before its purchase order, is not paid automatically."""
+    if not inv.get("invoice_date") or ctx["date"] is None:
+        return OK  # rule_missing_fields reports a missing or unreadable date
+    d = ctx["date"]
+    today = p.get("today") or datetime.now(timezone.utc).date()
+    if (d - today).days > p["future_date_grace_days"]:
+        return False, "INVOICE_DATE_INVALID", f"Invoice dated {d.isoformat()}, {(d - today).days} days in the future"
+    po = ctx["po"]
+    if po and po.get("po_date") and d < date.fromisoformat(po["po_date"]):
+        return False, "INVOICE_DATE_INVALID", f"Invoice dated {d.isoformat()}, before PO {po['po_number']} ({po['po_date']})"
+    return OK
+
+
 def rule_approval_limit(inv: dict, ctx: dict, p: dict) -> Out:
     if inv.get("total", 0) > p["auto_approve_limit"]:
         return False, "OVER_APPROVAL_LIMIT", f"Total ${inv['total']:,.2f} > auto-approve limit ${p['auto_approve_limit']:,.0f}"
@@ -138,9 +162,11 @@ def rule_split(inv: dict, ctx: dict, p: dict) -> Out:
     tot, d = inv.get("total", 0), ctx["date"]
     if not (lo <= tot <= lim) or d is None:
         return OK
-    start = d - timedelta(days=p["split_window_days"])
+    # Look both ways in time: invoices submitted earlier but dated later count too, otherwise
+    # submitting the parts in reverse date order slips past the window.
+    w = p["split_window_days"]
     near = [pr for pr in ctx["prior"] if lo <= pr["total"] <= lim and
-            start <= date.fromisoformat(pr["invoice_date"]) <= d]
+            abs((date.fromisoformat(pr["invoice_date"]) - d).days) <= w]
     if near and sum(x["total"] for x in near) + tot > lim:
         return False, "SPLIT_PATTERN", (f"{len(near) + 1} invoices of ${lo:,.0f}-${lim:,.0f} from this vendor in "
                                         f"{p['split_window_days']} days, combined ${sum(x['total'] for x in near) + tot:,.2f} > limit")
@@ -195,7 +221,8 @@ def rule_confidence(inv: dict, ctx: dict, p: dict) -> Out:
 
 
 RULES = [rule_missing_fields, rule_po_exists, rule_po_open, rule_vendor_match, rule_lines_on_po, rule_price,
-         rule_goods_receipt, rule_qty, rule_arithmetic, rule_duplicate, rule_approval_limit, rule_split,
+         rule_goods_receipt, rule_qty, rule_arithmetic, rule_currency, rule_invoice_date, rule_duplicate,
+         rule_approval_limit, rule_split,
          rule_new_vendor, rule_bank_change, rule_bank_token, rule_injection, rule_llm_suspicious, rule_confidence]
 
 

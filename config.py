@@ -45,6 +45,8 @@ NEW_VENDOR_MIN_PAID = 3          # or fewer than this many paid invoices
 BANK_CHANGE_WINDOW_DAYS = 30     # bank token changed within this many days
 RECEIPT_GRACE_DAYS = 0           # receipts dated after the invoice date do not count
 MIN_EXTRACT_CONFIDENCE = 0.80    # below this the LLM extraction is not trusted
+BASE_CURRENCY = "USD"            # POs and payments are in this currency; anything else is held
+FUTURE_DATE_GRACE_DAYS = 7       # invoice dated more than this many days after today = invalid date
 
 # ---------------------------------------------------------------- ML risk model
 ML_RISK_THRESHOLD = 0.50         # overwritten by model metadata (tuned on train only)
@@ -135,5 +137,7 @@ def rule_params() -> dict:
         "bank_change_window_days": BANK_CHANGE_WINDOW_DAYS,
         "receipt_grace_days": RECEIPT_GRACE_DAYS,
         "min_extract_confidence": MIN_EXTRACT_CONFIDENCE,
+        "base_currency": BASE_CURRENCY,
+        "future_date_grace_days": FUTURE_DATE_GRACE_DAYS,
         "ml_risk_threshold": ML_RISK_THRESHOLD,
     }

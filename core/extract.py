@@ -106,6 +106,28 @@ def extract_invoice(svc: LLMService, text: str, invoice_id: str | None = None) -
     return out
 
 
+_SYMBOLS = {"€": "EUR", "£": "GBP", "¥": "JPY", "₹": "INR"}
+_CODES = "EUR|GBP|CAD|AUD|NZD|INR|JPY|CNY|MXN|CHF|SEK|NOK|DKK|SGD|HKD|BRL|ZAR"
+# Currency stated next to money, not inside a product name ("Wooden Pallet EUR 1200x800" must not match).
+_CURRENCY_RX = re.compile(
+    rf"\(\s*({_CODES})\s*\)"                                  # TOTAL DUE (EUR)
+    rf"|currency\s*[:=]?\s*({_CODES})\b"                       # Currency: EUR
+    rf"|\b({_CODES})\s?\d[\d,]*\.\d{{2}}\b"                   # EUR 1,234.56
+    rf"|\d\.\d{{2}}\s?({_CODES})\b"                            # 1,234.56 EUR
+    r"|\bin\s+(euros?|pounds sterling|yen|rupees)\b"          # amounts in euro
+    r"|([€£¥₹])", re.I)
+_WORDS = {"euro": "EUR", "euros": "EUR", "pounds sterling": "GBP", "yen": "JPY", "rupees": "INR"}
+
+
+def currencies_in_text(text: str) -> list[str]:
+    """Non-USD currencies stated next to amounts in the raw text (code-side check, independent of the LLM)."""
+    found = set()
+    for m in _CURRENCY_RX.finditer(text or ""):
+        tok = next(g for g in m.groups() if g)
+        found.add(_SYMBOLS.get(tok) or _WORDS.get(tok.lower()) or tok.upper())
+    return sorted(found)
+
+
 def to_invoice(ext: Extraction, raw_text: str, invoice_id: str) -> dict:
     """Build the normalised invoice dict. Code, not the model, derives the signals and recomputed values."""
     missing = [k for k in ("subtotal", "tax", "total") if getattr(ext, k) is None]
@@ -118,6 +140,7 @@ def to_invoice(ext: Extraction, raw_text: str, invoice_id: str) -> dict:
         "invoice_date": ext.invoice_date, "currency": ext.currency or "USD", "lines": lines,
         "subtotal": ext.subtotal or 0.0, "tax": ext.tax or 0.0, "total": ext.total or 0.0,
         "bank_token_mentioned": ext.bank_token_mentioned, "bank_tokens_seen": tokens, "missing_extracted": missing,
+        "currencies_seen": currencies_in_text(raw_text),
         "recomputed": {"line_totals": [round(l["qty"] * l["unit_price"], 2) for l in lines], "subtotal": round(sub, 2),
                        "expected_tax": round(sub * config.EXPECTED_TAX_RATE, 2),
                        "total": round(sub * (1 + config.EXPECTED_TAX_RATE), 2)},
