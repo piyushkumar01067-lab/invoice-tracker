@@ -1,6 +1,8 @@
 """Orchestration of the six layers for one invoice: Trigger -> Data -> Decide -> Act (with Guard) -> Observe."""
 from __future__ import annotations
 
+import math
+
 import sqlite3
 from dataclasses import dataclass, field
 
@@ -117,7 +119,8 @@ def process_text(conn: sqlite3.Connection, svc: LLMService, raw_text: str, model
     ctx = da.build_context(conn, inv, params)
     observe.log_event(conn, invoice_id, "EXTRACTION", input_hash=h, detail={
         "confidence": inv["signals"]["extraction_confidence"], "llm_suspicious": inv["signals"]["llm_suspicious"],
-        "recomputed": inv["recomputed"], "attempts": outcome.attempts})
+        "recomputed": inv["recomputed"], "attempts": outcome.attempts,
+        "retry_reason": outcome.retry_reason})
     res = PipelineResult("decided", invoice_id=invoice_id, inv=inv, ctx=ctx, extraction_calls=outcome.calls, raw_text=clean)
     return _finish(conn, svc, res, decide.decide(invoice_id, inv, ctx, params, model), "text", h, ctx, clean)
 
@@ -125,12 +128,28 @@ def process_text(conn: sqlite3.Connection, svc: LLMService, raw_text: str, model
 def process_structured(conn: sqlite3.Connection, svc: LLMService, fields: dict, model=None) -> PipelineResult:
     """Structured-form path: zero extraction LLM calls (the explain call is optional and falls back to a template)."""
     invoice_id = da.next_live_id(conn)
-    lines = [{"description": str(l["description"]), "qty": float(l["qty"]), "unit_price": float(l["unit_price"]),
-              "line_total": float(l["line_total"])} for l in fields.get("lines", [])]
+    missing: list[str] = []
+
+    def num(v, name: str) -> float:
+        """A blank, NaN or non-numeric form cell is recorded as missing (never a crash, never a silent number)."""
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            f = math.nan
+        if math.isnan(f):
+            missing.append(name)
+            return 0.0
+        return f
+
+    lines = [{"description": str(l["description"]), "qty": num(l.get("qty"), f"line {i} qty"),
+              "unit_price": num(l.get("unit_price"), f"line {i} unit_price"),
+              "line_total": num(l.get("line_total"), f"line {i} line_total")}
+             for i, l in enumerate(fields.get("lines", []), start=1)]
     inv = {"invoice_id": invoice_id, "vendor_name": (fields.get("vendor_name") or "").strip(),
            "invoice_number": (fields.get("invoice_number") or "").strip(), "po_number": normalize_po(fields.get("po_number")),
            "invoice_date": fields.get("invoice_date"), "currency": fields.get("currency") or "USD", "lines": lines,
-           "subtotal": float(fields.get("subtotal") or 0), "tax": float(fields.get("tax") or 0), "total": float(fields.get("total") or 0),
+           "subtotal": num(fields.get("subtotal"), "subtotal"), "tax": num(fields.get("tax"), "tax"), "total": num(fields.get("total"), "total"),
+           "missing_extracted": missing,
            "bank_token_mentioned": fields.get("bank_token_mentioned") or None,
            "bank_tokens_seen": [fields["bank_token_mentioned"]] if fields.get("bank_token_mentioned") else [],
            "signals": {"injection_hits": trigger.scan_structured(fields), "llm_suspicious": False, "extraction_confidence": None},

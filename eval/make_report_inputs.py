@@ -62,7 +62,7 @@ def main() -> None:
           f"- Recorded LLM responses in `data/llm_cache/`: **{cache_n}**.",
           f"- Extraction accuracy / schema-failure rate / LLM injection resistance: **{llm_ev.get('status', 'NOT RUN')}**",
           f"- Full-system routing (with extraction): **{ev['full_system_status']}**",
-          f"- Token counts and therefore LLM cost: **{'measured' if cache_n else 'ESTIMATED (chars/4), not measured'}**; prices are placeholders (`config.PRICING_IS_PLACEHOLDER = {config.PRICING_IS_PLACEHOLDER}`).",
+          f"- Token counts and therefore LLM cost: **{'ESTIMATED (chars/4), not measured' if any('ESTIMATE' in v for v in cost.get('tokens_source', {}).values()) else 'measured'}**; prices are placeholders (`config.PRICING_IS_PLACEHOLDER = {config.PRICING_IS_PLACEHOLDER}`).",
           "- Everything else below is computed from the generated data with no LLM and is real for that data.", ""]
     L += ["## 1. Data", "",
           f"- Invoices: {summ['n_invoices']} (train {summ['split']['train']}, holdout {summ['split']['holdout']}); demo samples: {summ['n_demo']} (not in history, not in evals)",
@@ -85,7 +85,7 @@ def main() -> None:
         L.append(f"| {name} | {pct(r['false_approve_rate'])} ({r['false_approve_n']}/{r['n_auto_approved']}) | {pct(r['false_hold_rate'])} ({r['false_hold_n']}/{r['n_truly_clean']}) | {pct(r['miss_rate_of_risky'])} | {r['fraud_auto_approved']}/{r['fraud_total']} | {pct(r['exact_route_accuracy'])} |")
     L += ["", "Definitions: false-approve rate = AUTO_APPROVE decisions whose true route is not AUTO_APPROVE / all AUTO_APPROVE decisions. False-hold rate = truly clean invoices not auto-approved / all truly clean invoices.", ""]
     for name, r in ev["systems"].items():
-        cm = pd.DataFrame(r["confusion"]).T.reindex(index=ROUTES, columns=ROUTES, fill_value=0)
+        cm = pd.DataFrame(r["confusion"]).reindex(index=ROUTES, columns=ROUTES, fill_value=0)
         L += [f"### Confusion matrix: {name} (rows true, columns predicted)", "", "| true \\ pred | " + " | ".join(ROUTES) + " |", "|---|" + "---|" * 4]
         L += [f"| {t} | " + " | ".join(str(int(cm.loc[t, p])) for p in ROUTES) + " |" for t in ROUTES]
         L += [""]

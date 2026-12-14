@@ -70,6 +70,7 @@ class ExtractionOutcome:
     error: str | None = None
     calls: list[LLMResult] = field(default_factory=list)
     attempts: int = 0
+    retry_reason: str = ""  # why attempt 1 was rejected, when a retry happened
 
 
 def parse_json(text: str) -> dict:
@@ -102,6 +103,8 @@ def extract_invoice(svc: LLMService, text: str, invoice_id: str | None = None) -
             return out
         except (ValueError, ValidationError) as exc:
             err = str(exc).replace("\n", " ")[:160]
+            if attempt == 1:
+                out.retry_reason = err
     out.error = f"Invalid extraction output after retry: {err}"
     return out
 

@@ -95,21 +95,24 @@ def record_audit_verdict(conn: sqlite3.Connection, week: str, invoice_id: str, v
                  (verdict, reviewer, note, db.now_iso(), week, invoice_id))
     conn.commit()
     log_event(conn, invoice_id, "AUDIT_SAMPLE_VERDICT", outcome=verdict, reviewer=reviewer, detail={"week": week, "note": note})
-    return check_stop_threshold(conn)
+    return check_stop_threshold(conn, week=week)
 
 
-def audit_false_approve_rate(conn: sqlite3.Connection) -> tuple[float | None, int]:
-    rows = conn.execute("SELECT verdict FROM audit_samples WHERE verdict IS NOT NULL").fetchall()
+def audit_false_approve_rate(conn: sqlite3.Connection, week: str | None = None) -> tuple[float | None, int]:
+    """False-approve rate within one week's audit sample (default: this ISO week), so old weeks cannot dilute it."""
+    rows = conn.execute("SELECT verdict FROM audit_samples WHERE verdict IS NOT NULL AND week=?",
+                        (week or iso_week(),)).fetchall()
     if not rows:
         return None, 0
     bad = sum(1 for r in rows if r[0] == "SHOULD_NOT_HAVE_BEEN_APPROVED")
     return bad / len(rows), len(rows)
 
 
-def check_stop_threshold(conn: sqlite3.Connection, rate: float | None = None, n: int | None = None, source: str = "audit sample") -> dict:
+def check_stop_threshold(conn: sqlite3.Connection, rate: float | None = None, n: int | None = None, source: str = "audit sample",
+                         week: str | None = None) -> dict:
     """If the measured false-approve rate breaches the stop threshold, switch automation OFF and log it."""
     if rate is None:
-        rate, n = audit_false_approve_rate(conn)
+        rate, n = audit_false_approve_rate(conn, week)
     thr = config.STOP_THRESHOLD_FALSE_APPROVE_RATE
     breached = rate is not None and (n or 0) >= config.AUDIT_MIN_REVIEWED_FOR_STOP and rate > thr
     if breached and db.automation_enabled(conn):

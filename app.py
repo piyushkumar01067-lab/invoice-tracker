@@ -258,7 +258,7 @@ def page_audit(conn) -> None:
     st.subheader("Weekly audit sample")
     week = observe.iso_week()
     sample = observe.audit_sample(conn, week)
-    rate, n = observe.audit_false_approve_rate(conn)
+    rate, n = observe.audit_false_approve_rate(conn, week)
     st.caption(f"Week {week}: {config.AUDIT_SAMPLE_SIZE} auto-approved invoices for a human spot check. Stop threshold: false-approve rate > "
                f"{config.STOP_THRESHOLD_FALSE_APPROVE_RATE:.1%} (needs >= {config.AUDIT_MIN_REVIEWED_FOR_STOP} reviewed) switches automation OFF. "
                f"Reviewed so far: {n}" + ("" if rate is None else f", false-approve rate {rate:.1%}."))

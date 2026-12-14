@@ -2,7 +2,7 @@
 
 ## 0. What is real and what is not yet
 
-- Recorded LLM responses in `data/llm_cache/`: **0**.
+- Recorded LLM responses in `data/llm_cache/`: **2**.
 - Extraction accuracy / schema-failure rate / LLM injection resistance: **NOT RUN: no recorded LLM responses for the evaluation sample (cache empty, no API key). Run `python -m eval.fill_cache` with ANTHROPIC_API_KEY, then rerun this script.**
 - Full-system routing (with extraction): **NOT RUN: data/llm_cache/ has no recorded extractions (no API key was available). Run `python -m eval.fill_cache` then `python -m eval.run_eval`.**
 - Token counts and therefore LLM cost: **ESTIMATED (chars/4), not measured**; prices are placeholders (`config.PRICING_IS_PLACEHOLDER = True`).
@@ -63,18 +63,18 @@ Definitions: false-approve rate = AUTO_APPROVE decisions whose true route is not
 
 | true \ pred | AUTO_APPROVE | HOLD | HUMAN_REVIEW | REJECT |
 |---|---|---|---|---|
-| AUTO_APPROVE | 753 | 0 | 12 | 0 |
+| AUTO_APPROVE | 753 | 0 | 0 | 0 |
 | HOLD | 0 | 61 | 0 | 0 |
-| HUMAN_REVIEW | 0 | 0 | 77 | 0 |
+| HUMAN_REVIEW | 12 | 0 | 77 | 0 |
 | REJECT | 0 | 0 | 0 | 58 |
 
 ### Confusion matrix: rules_ml (rows true, columns predicted)
 
 | true \ pred | AUTO_APPROVE | HOLD | HUMAN_REVIEW | REJECT |
 |---|---|---|---|---|
-| AUTO_APPROVE | 749 | 0 | 0 | 0 |
+| AUTO_APPROVE | 749 | 0 | 4 | 0 |
 | HOLD | 0 | 61 | 0 | 0 |
-| HUMAN_REVIEW | 4 | 0 | 89 | 0 |
+| HUMAN_REVIEW | 0 | 0 | 89 | 0 |
 | REJECT | 0 | 0 | 0 | 58 |
 
 ### Per-route precision / recall (rules + ML)
@@ -173,7 +173,7 @@ Rules-only for comparison (same columns, auto-approved n): anomalous_amount 12, 
 
 ## 9. Tests
 
-- `pytest --collect-only`: 63 tests collected in 0.48s; real-API tests are marked `live` and skipped by default.
+- `pytest --collect-only`: 83 tests collected in 0.82s; real-API tests are marked `live` and skipped by default.
 
 ## 10. Cases NOT tested
 

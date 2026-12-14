@@ -30,6 +30,8 @@ def test_retry_once_then_succeed(conn, truth, demo_ids, risk_model):
     r = submit(conn, llm.LLMService(conn, fake), demo_ids, "Clean invoice (informal email)", risk_model)
     assert r.outcome == "PAID" and len(fake.calls) >= 2
     assert "rejected" in fake.calls[1][1]  # the retry tells the model why
+    ext = [json.loads(e["detail_json"]) for e in conn.execute("SELECT detail_json FROM audit_log WHERE event='EXTRACTION'")]
+    assert ext[-1]["attempts"] == 2 and ext[-1]["retry_reason"]  # the audit log says why a retry happened
 
 
 def test_two_bad_replies_fail_closed(conn, truth, demo_ids, risk_model):

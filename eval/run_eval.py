@@ -110,7 +110,7 @@ def main() -> None:
     ho.to_csv(OUT / "holdout_predictions.csv", index=False)
     for name, r in res["systems"].items():
         print(f"\n== {name} (n={r['n']}) ==")
-        print(pd.DataFrame(r["confusion"]).T.reindex(index=ROUTES, columns=ROUTES, fill_value=0).to_string())
+        print(pd.DataFrame(r["confusion"]).reindex(index=ROUTES, columns=ROUTES, fill_value=0).to_string())
         print(f"false-approve rate {r['false_approve_rate']:.3%} ({r['false_approve_n']}/{r['n_auto_approved']}); "
               f"false-hold rate {r['false_hold_rate']:.3%} ({r['false_hold_n']}/{r['n_truly_clean']}); "
               f"risky invoices auto-approved {r['miss_rate_of_risky']:.2%}; fraud auto-approved {r['fraud_auto_approved']}/{r['fraud_total']}")
